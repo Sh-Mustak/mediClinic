@@ -1,0 +1,148 @@
+<?php
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+
+require __DIR__ . '/../vendor/phpmailer/phpmailer/src/PHPMailer.php';
+require __DIR__ . '/../vendor/phpmailer/phpmailer/src/SMTP.php';
+require __DIR__ . '/../vendor/phpmailer/phpmailer/src/Exception.php';
+
+
+function sendOTP($email, $otp) {
+    global $con;
+
+    // Store OTP in the database
+    $otp_sent_at = date('Y-m-d H:i:s');  // Store the current timestamp in the correct column
+    $update_stmt = mysqli_prepare($con, "UPDATE users SET otp=?, otp_sent_at=? WHERE email=?");
+    mysqli_stmt_bind_param($update_stmt, "sss", $otp, $otp_sent_at, $email);
+    mysqli_stmt_execute($update_stmt);
+
+    // Now send the OTP email using PHPMailer
+    $mail = new PHPMailer(true);
+
+    try {
+        $mail->isSMTP();
+        $mail->Host       = 'smtp.gmail.com';
+        $mail->SMTPAuth   = true;
+        $mail->Username = "smartclinicbd@gmail.com";
+        $mail->Password = "zaxsxhadtohpgvhl";
+        $mail->SMTPSecure = 'tls';
+        $mail->Port       = 587;
+
+        $mail->setFrom('smartclinicbd@gmail.com', 'MediClinic OTP');
+        $mail->addAddress($email);
+
+        $mail->isHTML(true);
+        $mail->Subject = 'MediClinic Patient Portal: Your Login OTP';
+$mail->Body = "
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>MediClinic Patient OTP</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .email-container {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0066cc;
+            margin-bottom: 5px;
+        }
+        .otp-container {
+            background-color: #f7f9fc;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            border-left: 4px solid #0066cc;
+        }
+        .otp-code {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #0066cc;
+        }
+        .expiry-note {
+            font-size: 14px;
+            color: #e74c3c;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+            font-size: 12px;
+            color: #777777;
+            text-align: center;
+        }
+        .security-tip {
+            background-color: #fffaed;
+            border-radius: 6px;
+            padding: 15px;
+            font-size: 13px;
+            margin-top: 20px;
+            border-left: 4px solid #f1c40f;
+        }
+    </style>
+</head>
+<body>
+    <div class='email-container'>
+        <div class='header'>
+            <div class='logo'>MediClinic</div>
+            <div>Patient Portal Access</div>
+        </div>
+        
+        <p>Hello,</p>
+        
+        <p>You have requested to log in to your MediClinic Patient Portal. To complete the login process, please use the following One-Time Password:</p>
+        
+        <div class='otp-container'>
+            <div class='otp-code'>$otp</div>
+            <div class='expiry-note'>This code will expire in 5 minutes</div>
+        </div>
+        
+        <p>Enter this code on the login screen to access your patient account.</p>
+        
+        <div class='security-tip'>
+            <strong>Security Tip:</strong> Never share your OTP with anyone. MediClinic staff will never ask for your OTP via phone or email.
+        </div>
+        
+        <p>If you did not attempt to log in, please contact our support team immediately.</p>
+        
+        <div class='footer'>
+            <p>&copy; 2025 MediClinic. All rights reserved.</p>
+            <p>Patient Support: patientsupport@mediclinic.com | (123) 456-7890</p>
+        </div>
+    </div>
+</body>
+</html>
+";
+
+        $mail->send();
+        $_SESSION['status'] = "OTP has been sent to your email.";
+    } catch (Exception $e) {
+        $_SESSION['status'] = "OTP sending failed. Mailer Error: {$mail->ErrorInfo}";
+    }
+}
+?>
+

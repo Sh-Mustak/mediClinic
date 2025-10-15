@@ -1,0 +1,21 @@
+.bg-red{
+    background-color: #fc1616;
+}
+
+.btn{
+    background-color: rgb(255, 0, 0);
+    border: none;
+}
+
+.nav-item a{
+    font-weight: 400px;
+}
+
+.bg-h:hover { 
+        background-color: #ff9900; 
+        color: rgb(255, 0, 0);
+        border: none;
+
+    }
+
+

@@ -1,0 +1,148 @@
+:root {
+  --primary: #1a73e8;
+  --secondary: #34a853;
+  --light-bg: #f8f9fa;
+  --border-radius: 10px;
+}
+
+body {
+  background-color: #f5f7fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.verification-container {
+  max-width: 500px;
+  margin: 50px auto;
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, var(--primary), #4285f4);
+  color: white;
+  padding: 25px;
+  position: relative;
+}
+
+.header h2 {
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.header p {
+  opacity: 0.9;
+  margin-bottom: 0;
+}
+
+.header-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 28px;
+}
+
+.form-content {
+  padding: 30px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.otp-input-container {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0 25px;
+}
+
+.otp-input {
+  width: 60px;
+  height: 60px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.otp-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+  outline: none;
+}
+
+.btn-verify {
+  background: var(--primary);
+  border: none;
+  padding: 12px 0;
+  font-weight: 500;
+  width: 100%;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.btn-verify:hover {
+  background: #0d62d0;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(26, 115, 232, 0.3);
+}
+
+.btn-resend {
+  background: transparent;
+  color: var(--primary);
+  border: none;
+  padding: 12px 0;
+  font-weight: 500;
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.btn-resend:hover {
+  background: rgba(26, 115, 232, 0.1);
+}
+
+.alert {
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+}
+
+.secure-note {
+  display: flex;
+  align-items: center;
+  margin-top: 25px;
+  padding: 12px;
+  background: var(--light-bg);
+  border-radius: 6px;
+  color: #555;
+}
+
+.secure-icon {
+  margin-right: 10px;
+  color: var(--secondary);
+}
+
+/* Medical themed elements */
+.medical-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background-color: white;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.medical-icon svg {
+  width: 30px;
+  height: 30px;
+  color: var(--primary);
+}
